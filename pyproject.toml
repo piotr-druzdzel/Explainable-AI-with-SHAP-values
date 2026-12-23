@@ -1,0 +1,52 @@
+[project]
+name = "xai-shap"
+version = "2.0.0"
+description = "Explaining a house-price model with SHAP values: what the model learned, and how far to trust it."
+readme = "README.md"
+authors = [{ name = "Piotr Drużdżel" }]
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib>=3.11.2",
+    "pandas>=3.1.2",
+    "scikit-learn>=1.10.0",
+    "shap>=0.54.1",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.17,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+    "ipywidgets>=8.1.9",
+    "mypy>=2.5.0",
+    "nbconvert>=7.18.0",
+    "pandas-stubs>=3.1.2.261202",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "C4", "NPY", "PD", "RUF"]
+# `X` and `y` are the names every reader of scikit-learn code expects.
+ignore = ["N803", "N806"]
+
+[tool.ruff.lint.per-file-ignores]
+"*.ipynb" = ["E501"] # long strings in notebook cells are prose and plot labels
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
+
+[[tool.mypy.overrides]]
+module = ["shap.*", "sklearn.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
