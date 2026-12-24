@@ -98,3 +98,7 @@ The first version, written in December 2022, explained a default random forest. 
 | A force plot named in a commit message, but missing | Waterfall charts, which also render on GitHub |
 | Plots without interpretation | Every chart is read, and its limits are stated |
 | No list of dependencies | A lockfile, CI that runs the notebook |
+
+## License
+
+The code is available under the MIT licence, see [`LICENSE`](LICENSE). The California housing data is not part of the repository: scikit-learn downloads it when the notebook runs.

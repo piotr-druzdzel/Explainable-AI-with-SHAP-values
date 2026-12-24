@@ -3,6 +3,8 @@ name = "xai-shap"
 version = "2.0.0"
 description = "Explaining a house-price model with SHAP values: what the model learned, and how far to trust it."
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "Piotr Drużdżel" }]
 requires-python = ">=3.12"
 dependencies = [
