@@ -97,4 +97,4 @@ The first version, written in December 2022, explained a default random forest. 
 | An importance helper that was never called, used `np` without importing it, and normalised with softmax | Tested helpers that give each feature's share of the total |
 | A force plot named in a commit message, but missing | Waterfall charts, which also render on GitHub |
 | Plots without interpretation | Every chart is read, and its limits are stated |
-| No list of dependencies | A lockfile, CI that runs the notebook, monthly dependency updates |
+| No list of dependencies | A lockfile, CI that runs the notebook |
