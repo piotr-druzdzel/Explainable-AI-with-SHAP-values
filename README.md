@@ -15,7 +15,7 @@ The [notebook](california_housing_shap.ipynb) trains a gradient-boosting model o
 
 ![Bar chart of R² by model: baseline 0.00, linear regression 0.58, random forest 0.80, gradient boosting 0.83, and gradient boosting on regions it has never seen 0.68.](images/accuracy.png)
 
-Gradient boosting beats a linear model and the random forest of the 2022 version. A random train/test split, however, puts neighbouring districts on both sides, and neighbours cost about the same. With whole regions held out, R² falls from 0.83 to 0.68. Any explanation of this model is an explanation of a model that leans on the neighbourhood.
+Gradient boosting beats a linear model and a random forest at its default settings. A random train/test split, however, puts neighbouring districts on both sides, and neighbours cost about the same. With whole regions held out, R² falls from 0.83 to 0.68. Any explanation of this model is an explanation of a model that leans on the neighbourhood.
 
 ### 2. Income matters most, until the census cap
 
@@ -84,20 +84,6 @@ src/xai_shap/explain.py         importance, additivity check, combined effects, 
 tests/                          tests of the helpers, one against the closed form of a linear model
 images/                         the charts above, written by the notebook
 ```
-
-## What changed since the 2022 version
-
-The first version, written in December 2022, explained a default random forest. A review four years later found:
-
-| 2022 | Now |
-|:---|:---|
-| The model-agnostic `shap.Explainer(model.predict, X_test)`, with the whole test set as background: 13 minutes | `TreeExplainer`: exact values in under a second |
-| No seed: different numbers on every run | Every split and model is seeded |
-| The model was never scored | Compared with baselines and validated on held-out regions |
-| An importance helper that was never called, used `np` without importing it, and normalised with softmax | Tested helpers that give each feature's share of the total |
-| A force plot named in a commit message, but missing | Waterfall charts, which also render on GitHub |
-| Plots without interpretation | Every chart is read, and its limits are stated |
-| No list of dependencies | A lockfile, CI that runs the notebook |
 
 ## License
 

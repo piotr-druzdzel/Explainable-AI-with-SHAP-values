@@ -1,8 +1,7 @@
 """Small, tested building blocks for the notebook.
 
-The 2022 notebook computed feature importance inline, normalised it with softmax and never
-called it. Softmax does not turn importances into shares: it exaggerates the largest and
-depends on the scale of the target. The share of the total is what a reader expects.
+Feature importance is reported as each feature's share of the total. A softmax would not
+give shares: it exaggerates the largest and depends on the scale of the target.
 """
 
 from __future__ import annotations
